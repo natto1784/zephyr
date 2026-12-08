@@ -1,0 +1,6 @@
+sample:
+  name: HFCLK_IN loopback
+tests:
+  sample.boards.ti.hfclk_in_loopback:
+    platform_allow:
+      - lp_am13e230

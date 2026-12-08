@@ -1,0 +1,41 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Texas Instruments Incorporated
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&oscillators {
+	hfclk_in: hfclk_in {
+		compatible = "ti,mspm0-osc";
+		#clock-cells = <0>;
+		clock-frequency = <DT_FREQ_M(16)>;
+	};
+};
+
+&cpu0 {
+	clock-frequency = <DT_FREQ_M(16)>;
+};
+
+&syspll {
+	status = "disabled";
+};
+
+&hfclk {
+	clocks = <&hfclk_in>;
+	status = "okay";
+};
+
+&hsclk {
+	clocks = <&hfclk>;
+};
+
+&mclk {
+	clocks = <&hsclk>;
+};
+
+/ {
+	/* Carries the pin configuration for the CLK_OUT -> HFCLK_IN loopback */
+	zephyr,user {
+		pinctrl-0 = <&sysctl_xclkout_pa4 &sysctl_hfclkin_pa3>;
+		pinctrl-names = "default";
+	};
+};
